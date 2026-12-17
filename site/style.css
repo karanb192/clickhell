@@ -104,4 +104,3 @@ td:last-child,th:last-child{text-align:right}
   .tag{font-size:11px}dialog{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-

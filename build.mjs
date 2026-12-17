@@ -73,4 +73,3 @@ for (const id of ['', ...Object.keys(courses)]) {
 }
 writeFileSync('site/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url => '<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n')
 writeFileSync('site/robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
-

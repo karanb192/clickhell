@@ -45,4 +45,3 @@ export function decode(id, course, data) {
   if (marks.length !== course.stages.length || !ms) return null
   return {player: Number(player), marks, moves, ms, errors: state.errors, data}
 }
-
