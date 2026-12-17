@@ -1,4 +1,4 @@
-"""Run against a local preview with Playwright and Chrome installed."""
+"""Run against a local preview or pass the hosted arcade URL as the first argument."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
@@ -54,7 +54,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         page = browser.new_page(viewport=dict(width=width, height=800),
                                 color_scheme='dark' if width in [320, 768] else 'light',
                                 permissions=['clipboard-read', 'clipboard-write'])
-        page.set_default_timeout(3200)
+        page.set_default_timeout(10000 if base.startswith('https://') else 3200)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base)
@@ -84,7 +84,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             download.value.save_as(dest)
             assert dest.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
             page.click('#copy')
-            page.wait_for_function("document.getElementById('message').textContent.includes('Copied')")
+            page.wait_for_function("document.getElementById('message').textContent.toLowerCase().includes('copied')")
             link = page.evaluate('navigator.clipboard.readText()')
             assert link.startswith(base+'/'+slug+'/#r1.'+slug+'.1.0.')
             page.goto(link)
