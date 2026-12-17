@@ -1,14 +1,18 @@
 # Click Hell
 
-Can you cancel a subscription faster than your AI assistant?
+**Can you cancel a subscription faster than your AI assistant?** Race through seven screens to stop paying $19.99 a month for oxygen.
 
-Air+ charges $19.99 a month for oxygen. Escape seven screens of retention offers in **Cancel Club**. Then escape six popups to find a recipe in **Popup Hell** or buy one pair of socks without surprise charges in **Checkout Chaos**.
+[![Checks](https://github.com/karanb192/clickhell/actions/workflows/pages.yml/badge.svg)](https://github.com/karanb192/clickhell/actions/workflows/pages.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Add a game](https://img.shields.io/badge/contribute-add_a_game-2d40dd)](CONTRIBUTING.md)
 
-All three sites are fictional. No accounts, real transactions or model credentials.
+[Play Cancel Club](https://clickhell.aidojo.si/cancel/) · [Choose a game](https://clickhell.aidojo.si/) · [Build a course](CONTRIBUTING.md)
+
+<img src="docs/cancel.gif" alt="Automated walkthrough showing a wrong turn at Air+ and the first cancellation offer" width="430">
+
+In **Popup Hell**, get past six popups to read an egg recipe. In **Checkout Chaos**, buy socks without surprise charges. All three sites are fictional. No accounts, real payments or model credentials required.
 
 ## Play locally
 
-Serve the checked-in `site/` folder from the repository root.
+From the repository root, serve the included files with Python 3.
 
 ```sh
 python3 -m http.server 8754 --directory site --bind 127.0.0.1
@@ -44,4 +48,6 @@ With the local server running, Python Playwright installed and Chrome available,
 python3 test/browser.py
 ```
 
-See [Contributing](CONTRIBUTING.md) to add a course.
+Merging into `main` on the public repository runs the tests and rebuilds the site. If the generated files match, GitHub Pages publishes only `site/`. See [Contributing](CONTRIBUTING.md) to add a course and [Limits](LIMITS.md) for the replay checks.
+
+AI wrote the initial game code and tests from Karan Bansal’s design direction.

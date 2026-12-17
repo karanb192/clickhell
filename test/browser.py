@@ -73,6 +73,11 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             assert page.locator('textarea').input_value()
             page.click('dialog button')
             play(page, path)
+            assert page.locator('.bookmark').count() == int(slug == 'popups')
+            if slug == 'popups':
+                assert page.locator('.bookmark a').get_attribute('href') == page.locator('#source').get_attribute('href')
+                page.click('.bookmark button')
+                assert not page.locator('.bookmark').count()
             with page.expect_download() as download:
                 page.click('#card')
             dest = Path(tmp)/'result.png'
@@ -88,10 +93,12 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             page.click('#watch')
             page.wait_for_selector('#again')
             assert 'Replay finished' in page.inner_text('main')
+            assert not page.locator('.bookmark').count()
             page.click('#again')
             page.wait_for_selector('#watch')
             play(page, path)
             assert 'Gap' in page.inner_text('main')
+            assert not page.locator('.bookmark').count()
             page.goto(base+'/'+slug+'/#broken')
             page.wait_for_function("document.body.innerText.includes('invalid')")
             page.click('#forget')

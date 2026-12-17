@@ -59,12 +59,15 @@ for (const id of ['', ...Object.keys(courses)]) {
 <title>${title}</title><meta name="description" content="${description}">
 <link rel="canonical" href="${url}"><link rel="icon" href="${root}icon.svg">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
+<meta property="og:image" content="${origin}/share.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Click Hell. Can you cancel a subscription faster than AI?">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/share.png">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="stylesheet" href="${root}style.css"></head>
 <body data-course="${id}"><header><a class="logo" href="${root}">${logo}Click Hell</a>
 <nav>${id ? '<a href="../">All games</a>':''}<button class="text" id="about">How to play</button></nav></header>
 <main>${c ? lobby : home}</main>
-<footer><span>Fictional sites. No real accounts or charges.</span><span class="flag" aria-hidden="true"></span></footer>
+<footer><span>Fictional sites. No real accounts or charges.</span><a class="text" id="source" href="https://github.com/karanb192/clickhell" rel="noreferrer">GitHub</a></footer>
 <dialog><form method="dialog"><button class="text">Close ×</button></form><div id="help"></div></dialog>
 <noscript>Enable JavaScript for the clock and game controls.</noscript>
 <script type="module" src="${root}app.mjs"></script></body></html>`

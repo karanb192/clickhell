@@ -18,7 +18,7 @@ $('about').onclick = () => {
     <p>Every finish records your choices and timing. Copy the link to challenge a friend, or race a local best from this browser. No signup needed.</p>
     <h3>Where’s the AI?</h3>
     <p>Choose Run with AI on a game page to record your own assistant. A rival is a replay, never a live model call. All player labels and times are self-reported.</p>
-    <p>Only your best finish per player label and game stays in browser storage. Links contain the run, with no screen recording or personal details.</p>`
+    <p>This browser saves your best finish per player label and game. It also counts your first three human finishes for a one-time GitHub link. Links contain the run, with no screen recording or personal details.</p>`
   dialog.showModal()
 }
 
@@ -205,6 +205,23 @@ function result(run, opponent, watching) {
     }
   }
   $('card').onclick = () => scorecard(run, opponent)
+  if (!watching && run.player === 0) offerBookmark()
+}
+
+function offerBookmark() {
+  try {
+    const key = 'clickhell/finishes'
+    const count = Number(localStorage.getItem(key))
+    if (![0,1,2].includes(count)) return
+    localStorage.setItem(key, count + 1)
+    if (count !== 2) return
+  } catch { return }
+  const note = document.createElement('aside')
+  note.className = 'bookmark'
+  note.innerHTML = '<span>Enjoyed the race? <a class="text" rel="noreferrer">Star Click Hell</a> on GitHub to find it again.</span><button class="text">Dismiss</button>'
+  note.querySelector('a').href = $('source').href
+  note.querySelector('button').onclick = () => note.remove()
+  main.append(note)
 }
 
 function scorecard(run, opponent) {
