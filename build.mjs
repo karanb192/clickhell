@@ -7,7 +7,7 @@ const logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width=
 writeFileSync('site/icon.svg',logo)
 const drawings = {
   cancel: '<path d="M57 22H212V222L193 210 173 222 153 210 135 222 115 210 95 222 75 210 57 222Z" fill="#fffbee"/><path d="M76 47H134M163 47H193M75 66H193M75 184H193" stroke-dasharray="7 6"/><path d="M168 121Q153 148 169 148Q185 148 168 121" fill="#89caff" stroke-width="3"/>',
-  cookies: '<path d="M143 25Q139 60 166 64Q165 93 209 89Q212 111 230 110A102 102 0 1 1 143 25Z" fill="#ffb843"/><path d="M73 65l9 6-4 10-12-5ZM57 137l14 2-6 13-12-3ZM96 192l10-10 12 11-14 9ZM180 163l10-9 11 9-7 12ZM185 48l5-9 11 7-6 10ZM211 71l10-2 2 10-9 3Z" fill="#5e312d"/>',
+  popups: '<path d="M40 73Q54 48 86 54Q115 12 156 31Q185 38 188 66Q231 61 234 104Q262 144 225 170Q208 214 172 201Q135 242 93 207Q47 219 42 175Q6 146 32 112Q23 91 40 73Z" fill="#fffdf0"/><circle cx="130" cy="129" r="65" fill="#ffbd23"/><path d="M91 98Q101 82 121 81" stroke="#fff4b2" stroke-width="9"/><rect x="187" y="15" width="54" height="54" rx="12" fill="#ff6545"/><path d="M204 32l20 20m0-20-20 20"/>',
   checkout: '<path d="M46 72H218L233 215H31Z" fill="#ffadcc"/><path d="M95 87V54C95 8 171 8 171 54V87" fill="none" stroke-width="10"/><path d="M48 88H72M194 88H216M55 183H90M155 183H207" stroke-dasharray="5 6"/>'
 }
 function art(id) {
@@ -15,12 +15,12 @@ function art(id) {
     <path d="M12 65l14 7M22 45l11 12M245 163l15 6M240 175l10 11" stroke="currentColor"/>
     ${drawings[id]}
     <g fill="#191922"><ellipse cx="105" cy="113" rx="7" ry="15"/><ellipse cx="153" cy="113" rx="7" ry="15"/></g>
-    <path d="${id==='cancel'?'M108 157Q129 134 150 157':id==='cookies'?'M103 143Q130 171 155 136':'M114 152L148 150'}" stroke-width="6"/>
+    <path d="${id==='cancel'?'M108 157Q129 134 150 157':id==='popups'?'M117 158Q130 146 143 158':'M114 152L148 150'}" stroke-width="6"/>
   </svg>`
 }
 const titles = {
   cancel: 'Cancel Club | Can you cancel a subscription faster than AI?',
-  cookies: 'Cookie Hell | Reject tracking cookies before your rival',
+  popups: 'Popup Hell | Escape six popups to find the egg recipe',
   checkout: 'Checkout Chaos | Beat the hidden fees and race the clock'
 }
 const urls = []
@@ -30,7 +30,7 @@ for (const id of ['', ...Object.keys(courses)]) {
   const url = origin + '/' + (id ? id + '/' : '')
   urls.push(url)
   const title = (id ? titles[id] : 'Human vs AI games for everyday internet frustrations') + ' | Click Hell'
-  const description = c ? c.goal + ' Play solo or race a recorded run.' : 'Cancel a subscription, dodge trackers and escape hidden fees. Play free, record your own AI assistant or challenge a friend.'
+  const description = c ? c.goal + ' Play solo or race a recorded run.' : 'Cancel a subscription, escape popups and escape hidden fees. Play free, record your own AI assistant or challenge a friend.'
   const cards = Object.entries(courses).map(([key,item],i) => `
     <a class="tile ${key}" href="./${key}/">
       <div class="poster"><span class="tag">0${i+1} / ${item.stages.length} gates</span>${art(key)}</div>

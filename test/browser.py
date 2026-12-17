@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'http://127.0.0.1:8754'
 courses = {
     'cancel': [1,2,1,0,2,1,1],
-    'cookies': [2,0,1,2,3,1,0,1,2,3,0],
+    'popups': [1,2,0,2,1,0,1],
     'checkout': [1,0,2,3,2,1,2],
 }
 
@@ -34,6 +34,15 @@ def play(page, path):
     assert page.inner_text('#feedback')
     for index in path:
         fit(page)
+        if page.locator('.recipe').count():
+            assert page.locator('.recipe').evaluate("el => el.scrollWidth <= el.clientWidth")
+            if page.locator('.jump').count():
+                page.click('.jump')
+                assert page.locator('.times').evaluate("""el =>
+                    el.getBoundingClientRect().bottom <= el.parentNode.getBoundingClientRect().bottom + 1""")
+                assert '7 min' in page.inner_text('.times')
+            else:
+                assert page.locator('.blog[inert]').count() == 1
         choices.nth(index).click()
     page.wait_for_selector('#copy')
     assert '1 wrong turn ·' in page.inner_text('main')
@@ -53,6 +62,9 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         page.click('#about')
         page.click('dialog button')
         assert page.locator('.tile').count() == 3
+        page.goto(base+'/cookies/#r1.cookies.1.0.211')
+        page.click('a[href="../popups/"]')
+        assert page.url == base+'/popups/'
         for slug, path in courses.items():
             page.goto(base+'/'+slug+'/')
             fit(page)

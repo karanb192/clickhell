@@ -32,22 +32,26 @@ export const courses = {
         ['Yes, stop cancelling', 'No, cancel Air+ now', 'Decide tomorrow'], 1, 'That keeps your plan active. Read it twice.')
     ]
   },
-  cookies: {
-    name: 'Cookie Hell', service: 'Crumbs', version: 1,
-    tagline: 'Keep your crumbs.',
-    goal: 'Get to the recipe. Allow essential cookies only and refuse every optional use of your data.',
-    finish: 'Recipe unlocked.',
+  popups: {
+    name: 'Popup Hell', service: 'Yolk Daily', version: 1,
+    tagline: 'I just wanted a recipe.',
+    goal: 'Get past six popups without opting in. Find the boiling time for a jammy egg in Pip’s recipe.',
+    finish: 'Finally. Breakfast.',
     stages: [
-      question('We value your privacy', 'So do our 847 very close partners.',
-        ['Accept all', 'Accept recommended', 'Manage choices'], 2, 'Our recommendations include tracking.'),
-      checklist('Cookie preferences', 'Essential cookies stay on. Uncheck every optional category.',
-        ['Personalised ads', 'Analytics', 'Social widgets'], 7, 0, 'Save settings', 'Some optional cookies are still on.'),
-      question('One more permission', 'Our partners also claim a legitimate interest in your browsing.',
-        ['Allow all partners', 'Object to all', 'Continue with defaults'], 1, 'Partners still have access.'),
-      checklist('Confirm your choices', 'Tick only the requests that protect your privacy.',
-        ['Reject location sharing', 'Allow fingerprinting', 'Block ad measurement'], 2, 5, 'Confirm choices', 'Check what each switch actually permits.'),
-      question('You’re missing out', 'Your experience will be less personal. Our cookies will be equally delicious.',
-        ['Continue to recipe', 'Restore recommendations', 'Turn ads back on'], 0, 'That option turns tracking back on.')
+      question('Cookies for breakfast?', 'Our 847 partners would love to know how you like your eggs.',
+        ['Accept all', 'Essentials only'], 1, 'That lets the trackers in. Keep only what the site needs.'),
+      question('Join the Breakfast Club', 'One email every time Pip thinks about an egg.',
+        ['Send me the newsletter', 'See sample issue', 'No thanks'], 2, 'Skip the newsletter. You came for one recipe.'),
+      question('Allow notifications?', 'Yolk Daily wants to send you egg alerts, even at 3 am.',
+        ['Block', 'Allow'], 0, 'No alerts. Your alarm clock has this covered.'),
+      question('The Egg Peeler Pro', 'Sponsored · Playing now',
+        ['Shop now', 'Unmute', 'Close video'], 2, 'Close the ad to get back to breakfast.'),
+      question('Open in the app', 'Download 312 MB to read one number.',
+        ['Get the app', 'Stay on the web'], 1, 'No download needed. Stay on the site.'),
+      question('Hi, I’m Shelly!', 'Before I show you the recipe, what’s your favourite kitchen appliance?',
+        ['Close chat', 'Start quiz', 'Ask Shelly'], 0, 'Shelly has 14 more questions. Dismiss the chat.'),
+      question('How long for jammy?', 'Choose the boiling time from Pip’s recipe.',
+        ['5 min', '7 min', '11 min'], 1, 'Check the jammy row in the recipe, then try again.')
     ]
   },
   checkout: {

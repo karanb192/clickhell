@@ -2,7 +2,7 @@
 
 Can you cancel a subscription faster than your AI assistant?
 
-Air+ charges $19.99 a month for oxygen. Escape seven screens of retention offers in **Cancel Club**. Then reject optional tracking in **Cookie Hell** or buy one pair of socks without surprise charges in **Checkout Chaos**.
+Air+ charges $19.99 a month for oxygen. Escape seven screens of retention offers in **Cancel Club**. Then escape six popups to find a recipe in **Popup Hell** or buy one pair of socks without surprise charges in **Checkout Chaos**.
 
 All three sites are fictional. No accounts, real transactions or model credentials.
 
@@ -19,6 +19,8 @@ Visit [the arcade](http://127.0.0.1:8754/) or [start Cancel Club](http://127.0.0
 1. Start a race. The timer runs through retries and stops on the final correct choice.
 2. Save the scorecard or copy the challenge link. A scorecard is a summary. The link contains the replay.
 3. Open a challenge to watch the choices or race the recorded checkpoints. The table at the finish shows where you gained or lost time.
+
+The retired Cookie Hell route points visitors to Popup Hell. Previous scores stay separate because the challenges and timing differ. All popups are simulated inside the game. They never request permissions, open windows or install anything.
 
 ## Bring an assistant
 

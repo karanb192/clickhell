@@ -35,10 +35,10 @@ h1 i{color:var(--link)}
 .tile:hover{transform:translateY(-5px)}
 .poster{position:relative;background:var(--paint);color:var(--print);padding:20px;border-bottom:2px solid var(--ink)}
 .cancel{--paint:#2d40dd;--print:#fff}
-.cookies{--paint:#ffaccc;--print:var(--solid)}
+.popups{--paint:#ffaccc;--print:var(--solid)}
 .checkout{--paint:#ff653c;--print:var(--solid)}
 .art{display:block;transform:rotate(9deg);filter:drop-shadow(6px 6px 0 #191922)}
-.cookies .art{transform:rotate(-10deg)}
+.popups .art{transform:rotate(-10deg)}
 .tile .art{height:clamp(145px,14vw,210px);max-width:100%;margin:0 auto 5px}
 .tileText{padding:23px;flex:1}
 .tileText h2{display:flex;justify-content:space-between;gap:10px;font-size:clamp(23px,2.2vw,31px)}
@@ -120,3 +120,53 @@ td:last-child,th:last-child{text-align:right}
   .toolbar label{font-size:13px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.recipe{--berry:#732347;--cream:#fffbef;position:relative;isolation:isolate;color:#261d1f;background:var(--cream);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.blog{padding:16px 21px;line-height:1.45;scrollbar-gutter:stable}
+.blog p,.interruption p,.answer p{color:#554747;font-size:15px}
+.blog p{margin:10px 0}
+.byline{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--berry);font:bold italic 23px Georgia,serif;border-bottom:1px solid #dfcbb9;padding-bottom:7px}
+.byline small{font:600 11px ui-monospace,monospace;text-transform:uppercase}
+.blog h3{font:700 28px/1.1 Georgia,serif;letter-spacing:-.04em;margin:11px 0 4px}
+.eggPlate,.advert{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffcca2;height:110px;border-radius:10px;margin:12px 0}
+.eggPlate i,.advert i{width:66px;height:84px;border:1px solid #e7b37b;border-radius:52% 52% 46% 46% / 63% 63% 40% 40%;background:radial-gradient(circle at 50% 58%,#ffb21d 0 32%,#fff7ce 33% 37%,#fff 38%);box-shadow:3px 4px #ce855755;transform:rotate(-24deg)}
+.eggPlate i+i{transform:rotate(30deg)}
+.blocked .blog{position:absolute;inset:0;overflow:hidden}
+.veil{position:relative;display:flex;align-items:center;justify-content:center;min-height:335px;background:#240f2245;padding:18px}
+.interruption{width:min(100%,370px);background:white;padding:18px;border:2px solid #261d1f;border-radius:16px;box-shadow:3px 4px #261d1f}
+.recipe h2{font-size:27px;letter-spacing:-.035em;margin:8px 0}
+.recipe .choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.recipe .choices button{flex:1 0 auto;background:white;color:#261d1f;border:1px solid #c7bbba;padding:11px 13px;font-size:15px;text-align:center}
+.recipe .choices button:first-child:not([aria-pressed]){background:var(--berry);color:white;border-color:var(--berry)}
+.recipe .choices button:hover{box-shadow:0 0 0 2px #de839b}
+.recipe button:focus-visible,.times:focus-visible{outline-color:#263ced}
+.recipe .jump{color:var(--berry)}
+.consent{align-items:end}
+.consent .interruption{width:100%}
+.newsletter .interruption{text-align:center;background:#ffdeec}
+.newsletter .choices button:first-child,.install .choices button:first-child{flex-basis:100%}
+.alerts{align-items:start}
+.chat,.video{align-items:end;justify-content:end}
+.chat .interruption{background:#ddf6eb;border-bottom-right-radius:2px}
+.video .interruption{width:min(100%,322px)}
+.advert{height:74px;background:repeating-linear-gradient(-45deg,#5641d9 0 13px,#4833cb 13px 26px);overflow:hidden}
+.advert i{width:45px;height:56px}
+@media(prefers-reduced-motion:no-preference){.advert i{animation:wobble 1s ease-in-out infinite alternate}}
+@keyframes wobble{to{transform:translateX(32px) rotate(30deg)}}
+.final .blog{height:clamp(180px,32vh,290px);overflow:auto}
+.times{background:#ffe199;padding:12px 16px;border-radius:8px}
+.times h3,.times p{margin:0}
+.times dl{display:grid;grid-template-columns:1fr auto;margin:7px 0 0;font-size:15px}
+.times dd{font-weight:700}
+.answer{border-top:1px solid #dfcbb9;padding:12px 20px;background:white}
+.answer h2{margin-top:0}
+.answer .choices button:first-child:not([aria-pressed]){color:#261d1f;background:white;border-color:#c7bbba}
+@media(max-width:480px){
+  .veil{padding:10px;min-height:300px}
+  .interruption,.blog,.answer{padding:12px}
+  .recipe h2{font-size:22px}
+  .recipe .choices button{padding:10px 8px;font-size:14px}
+  .blog h3{font-size:23px}
+  .byline{font-size:19px}
+  .byline small{font-size:10px}
+}

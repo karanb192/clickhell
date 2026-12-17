@@ -5,7 +5,7 @@ import {encode, decode, initial, apply} from '../site/engine.mjs'
 
 const solutions = {
   cancel: [1, 2, 1, 0, 2, 1, 1],
-  cookies: [2, 0, 1, 2, 3, 1, 0, 1, 2, 3, 0],
+  popups: [1, 2, 0, 2, 1, 0, 1],
   checkout: [1, 0, 2, 3, 2, 1, 2]
 }
 
@@ -32,8 +32,18 @@ for (const [id, course] of Object.entries(courses)) {
     }
   })
 }
-test('saving while ad cookies are enabled does not advance', () => {
-  const c = courses.cookies
-  const s = apply(c, initial(c), 2)
+
+test('the recipe requires all six dismissals and the jammy time', () => {
+  const c = courses.popups
+  const s = solutions.popups.slice(0,6).reduce((state,i) => apply(c, state, i), initial(c))
+  assert.equal(s.stage, 6)
+  for (const wrong of [0,2]) assert.deepEqual(apply(c,s,wrong), {...s,errors:1})
+  assert.equal(apply(c,s,1).stage,7)
+  assert.equal(decode('popups',c,encode('cookies',c,0,solutions.popups.map((n,i) => [n,i+1]))),null)
+})
+
+test('saving while extras are selected does not advance', () => {
+  const c = courses.checkout
+  const s = apply(c, initial(c), 1)
   assert.deepEqual(apply(c, s, 3), {...s, errors: 1})
 })

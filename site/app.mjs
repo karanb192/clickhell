@@ -1,3 +1,4 @@
+import {recipe} from './recipe.mjs'
 import {courses} from './courses.mjs'
 import {players, time, initial, apply, decode, encode, maxMoves, maxTime} from './engine.mjs'
 
@@ -105,8 +106,14 @@ function begin(watching) {
   function render() {
     const stage = course.stages[state.stage]
     progress('mine', state.stage)
-    $('gate').innerHTML = `<div class="label">${course.service} / Gate ${state.stage+1}</div>
+    $('gate').innerHTML = id === 'popups' ? recipe(state.stage, stage) : `<div class="label">${course.service} / Gate ${state.stage+1}</div>
       <h2 tabindex="-1">${stage.title}</h2><p>${stage.note}</p><div class="choices"></div>`
+    const jump = $('gate').querySelector('.jump')
+    if (jump) jump.onclick = () => {
+      const blog = $('gate').querySelector('.blog')
+      blog.scrollTop = blog.scrollHeight
+      blog.querySelector('.times').focus({preventScroll:true})
+    }
     $('feedback').textContent = ''
     stage.labels.forEach((text,i) => {
       const b = document.createElement('button')
