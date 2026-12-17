@@ -4,7 +4,7 @@
 
 [![Checks](https://github.com/karanb192/clickhell/actions/workflows/pages.yml/badge.svg)](https://github.com/karanb192/clickhell/actions/workflows/pages.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Add a game](https://img.shields.io/badge/contribute-add_a_game-2d40dd)](CONTRIBUTING.md)
 
-[Play Cancel Club](https://clickhell.aidojo.si/cancel/) · [Choose a game](https://clickhell.aidojo.si/) · [Build a course](CONTRIBUTING.md)
+[Play Cancel Club](https://karanb192.github.io/clickhell/cancel/) · [Choose a game](https://karanb192.github.io/clickhell/) · [Build a course](CONTRIBUTING.md)
 
 <img src="docs/cancel.gif" alt="Automated walkthrough showing a wrong turn at Air+ and the first cancellation offer" width="430">
 
@@ -36,7 +36,7 @@ A challenge URL contains the course, rule version, player category, actions and 
 
 ## Development
 
-Run `node build.mjs` to regenerate the four static pages, icon, robots file and sitemap. The build uses only Node's standard library. Before hosting, confirm the intended origin in `build.mjs` and serve the contents of `site/` at its root with JavaScript MIME types for .mjs.
+Run `node build.mjs` to regenerate the four static pages, icon, robots file and sitemap. The build uses only Node's standard library. Before hosting, confirm the intended origin in `build.mjs` and serve the contents of `site/` with JavaScript MIME types for .mjs.
 
 ```sh
 node --test
@@ -47,6 +47,8 @@ With the local server running, Python Playwright installed and Chrome available,
 ```sh
 python3 test/browser.py
 ```
+
+To test a deployment, pass the arcade URL as the first argument to `test/browser.py`.
 
 Merging into `main` on the public repository runs the tests and rebuilds the site. If the generated files match, GitHub Pages publishes only `site/`. See [Contributing](CONTRIBUTING.md) to add a course and [Limits](LIMITS.md) for the replay checks.
 
