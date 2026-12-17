@@ -10,7 +10,10 @@ a{text-decoration:none}
 .logo{font-size:30px;font-weight:900;letter-spacing:-1.6px;gap:7px;font-style:italic}
 .logo svg{transform:rotate(-9deg)}
 button,select,.action{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:13px 17px;font-weight:600}
-select{padding:7px 8px;margin-left:4px}
+.toolbar label{position:relative;display:inline-flex;align-items:center;gap:8px}
+select{appearance:none;padding:8px 36px 8px 12px;min-height:40px;font-size:16px}
+.toolbar label::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(forced-colors:active){select{appearance:auto;padding-right:12px}.toolbar label::after{display:none}}
 button:hover,.action:hover,select:hover{border-color:var(--link);background:var(--light)}
 button:active,.action:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid var(--link);outline-offset:4px}
@@ -38,7 +41,7 @@ h1 i{color:var(--link)}
 .cookies .art{transform:rotate(-10deg)}
 .tile .art{height:clamp(145px,14vw,210px);max-width:100%;margin:0 auto 5px}
 .tileText{padding:23px;flex:1}
-.tileText h2{display:flex;justify-content:space-between;font-size:clamp(23px,2.2vw,31px)}
+.tileText h2{display:flex;justify-content:space-between;gap:10px;font-size:clamp(23px,2.2vw,31px)}
 .tileText p{margin-top:12px;font-size:16px}
 footer{margin:40px 0 25px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
 .flag{width:48px;height:16px;flex-shrink:0;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0/16px 16px;transform:skew(-12deg)}
@@ -53,7 +56,8 @@ footer{margin:40px 0 25px;padding-top:18px;border-top:1px solid var(--line);font
 button.primary,.action.primary{background:var(--lemon);color:var(--solid);box-shadow:0 3px 0 var(--solid);border:2px solid var(--solid);min-width:155px;text-align:center}
 .primary:hover{background:#e2ef39}
 #history{margin-top:32px}
-#history .row{padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:15px;gap:6px}
+#history p{margin-top:6px}
+#history .row{padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:15px;gap:12px}
 #history span:first-child{flex:1}
 dialog{width:min(490px,92vw);padding:28px;overflow:auto;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:#111328aa}
@@ -78,7 +82,7 @@ button[aria-pressed=true]:before{content:"●"}
 .time{font-size:clamp(36px,6vw,68px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--link);letter-spacing:-.05em}
 .stats{align-items:flex-start;flex-wrap:wrap}
 .stats p{font-weight:600;font-size:15px}
-.resultActions{flex-wrap:wrap;justify-content:flex-start;gap:12px}
+.resultActions{flex-wrap:wrap;justify-content:flex-start;gap:12px;text-align:center}
 #message{margin:10px 0;font-size:14px}
 summary{cursor:pointer;padding:12px 0}
 details p{font-size:15px;padding:5px 0}
@@ -86,7 +90,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 2px}
 td:last-child,th:last-child{text-align:right}
 @media(max-width:880px){
-  .grid{gap:14px}.tileText,.poster{padding:15px}.tileText h2{font-size:21px}.intro{grid-template-columns:1.55fr 1fr}
+  .grid{gap:14px}.tileText,.poster{padding:15px}.tileText h2{font-size:min(2.75vw,21px)}.intro{grid-template-columns:1.55fr 1fr}
   .setup>button{flex:1}
 }
 @media(max-width:710px){
@@ -95,12 +99,24 @@ td:last-child,th:last-child{text-align:right}
   .grid,.intro{grid-template-columns:1fr}.intro{margin:29px 0 23px;gap:14px}.grid{gap:22px}
   .tile .poster{height:148px}.tile .art{margin:0;position:absolute;right:8%;top:4px;height:136px}
   .tileText{padding:18px}.tileText h2{font-size:26px}.tileText p{margin-top:6px}
-  .lobby .poster{padding:23px 18px}.lobby h1{font-size:clamp(36px,9.8vw,55px);max-width:68%}
-  .lobby .art{width:28%;top:22%;right:2%}.lobby .poster p{font-size:16px;max-width:none}
+  .lobby .poster{padding:23px 18px;display:grid;grid-template-columns:1fr 29%;align-items:center;gap:18px 12px}
+  .lobby h1{font-size:clamp(36px,9.8vw,55px);max-width:none;margin:0}
+  .lobby .art{position:static;width:100%;grid-area:2/2}
+  .lobby .tag,.lobby .poster p{grid-column:1/-1}
+  .lobby .poster p{font-size:16px;max-width:none}
   .setup h2{font-size:25px}.setup,.toolbar{gap:12px}
   .panel{padding:18px;margin-top:18px}.choices button{font-size:16px;padding:12px}
   footer{margin-top:28px;font-size:12px}.lane{grid-template-columns:77px auto 34px;font-size:11px}
   .panel .row{flex-wrap:wrap;gap:7px}.resultActions>*{flex-grow:1;font-size:15px}
   .tag{font-size:11px}dialog{padding:18px}
+}
+@media(max-width:380px){
+  .toolbar:has(#watch:not([hidden])) label{flex-basis:100%;justify-content:space-between}
+  .toolbar{column-gap:6px}
+  .toolbar .text{font-size:13px}
+}
+@media(max-width:345px){
+  .toolbar{padding-inline:10px}
+  .toolbar label{font-size:13px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

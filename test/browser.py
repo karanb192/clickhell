@@ -14,6 +14,19 @@ courses = {
 def fit(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), page.url
 
+def check_lobby(page):
+    player = page.locator('#player')
+    player.select_option(label='Skydive')
+    assert player.evaluate("el => parseFloat(getComputedStyle(el).paddingRight) >= 28")
+    assert player.evaluate("""el => {
+        const r = el.getBoundingClientRect()
+        return document.elementFromPoint(r.right - 18, r.top + r.height / 2) === el
+    }""")
+    player.select_option(label='Human')
+    art = page.locator('.lobby .art').bounding_box()
+    goal = page.locator('.poster p').bounding_box()
+    assert art['x'] >= goal['x'] + goal['width'] or art['y'] + art['height'] <= goal['y'], page.url
+
 def play(page, path):
     page.click('#start')
     choices = page.locator('.choices button')
@@ -28,7 +41,7 @@ def play(page, path):
 
 with sync_playwright() as pw, TemporaryDirectory() as tmp:
     browser = pw.chromium.launch(channel='chrome')
-    for width in [320, 390, 768, 1440]:
+    for width in [320, 390, 710, 711, 768, 1440]:
         page = browser.new_page(viewport=dict(width=width, height=800),
                                 color_scheme='dark' if width in [320, 768] else 'light',
                                 permissions=['clipboard-read', 'clipboard-write'])
@@ -43,6 +56,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         for slug, path in courses.items():
             page.goto(base+'/'+slug+'/')
             fit(page)
+            check_lobby(page)
             page.click('#record')
             assert page.locator('textarea').input_value()
             page.click('dialog button')
