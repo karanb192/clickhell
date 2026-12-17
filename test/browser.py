@@ -1,0 +1,76 @@
+"""Run against a local preview with Playwright and Chrome installed."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+from playwright.sync_api import sync_playwright
+
+base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'http://127.0.0.1:8754'
+courses = {
+    'cancel': [1,2,1,0,2,1,1],
+    'cookies': [2,0,1,2,3,1,0,1,2,3,0],
+    'checkout': [1,0,2,3,2,1,2],
+}
+
+def fit(page):
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), page.url
+
+def play(page, path):
+    page.click('#start')
+    choices = page.locator('.choices button')
+    choices.first.click()
+    assert page.inner_text('#feedback')
+    for index in path:
+        fit(page)
+        choices.nth(index).click()
+    page.wait_for_selector('#copy')
+    assert '1 wrong turn ·' in page.inner_text('main')
+    fit(page)
+
+with sync_playwright() as pw, TemporaryDirectory() as tmp:
+    browser = pw.chromium.launch(channel='chrome')
+    for width in [320, 390, 768, 1440]:
+        page = browser.new_page(viewport=dict(width=width, height=800),
+                                color_scheme='dark' if width in [320, 768] else 'light',
+                                permissions=['clipboard-read', 'clipboard-write'])
+        page.set_default_timeout(3200)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(base)
+        fit(page)
+        page.click('#about')
+        page.click('dialog button')
+        assert page.locator('.tile').count() == 3
+        for slug, path in courses.items():
+            page.goto(base+'/'+slug+'/')
+            fit(page)
+            page.click('#record')
+            assert page.locator('textarea').input_value()
+            page.click('dialog button')
+            play(page, path)
+            with page.expect_download() as download:
+                page.click('#card')
+            dest = Path(tmp)/'result.png'
+            download.value.save_as(dest)
+            assert dest.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
+            page.click('#copy')
+            page.wait_for_function("document.getElementById('message').textContent.includes('Copied')")
+            link = page.evaluate('navigator.clipboard.readText()')
+            assert link.startswith(base+'/'+slug+'/#r1.'+slug+'.1.0.')
+            page.goto(link)
+            page.wait_for_selector('#watch')
+            assert 'Human' in page.inner_text('#opponent')
+            page.click('#watch')
+            page.wait_for_selector('#again')
+            assert 'Replay finished' in page.inner_text('main')
+            page.click('#again')
+            page.wait_for_selector('#watch')
+            play(page, path)
+            assert 'Gap' in page.inner_text('main')
+            page.goto(base+'/'+slug+'/#broken')
+            page.wait_for_function("document.body.innerText.includes('invalid')")
+            page.click('#forget')
+            assert not page.locator('#forget').count()
+        assert not errors, errors
+        print('pass',width,flush=True)
+        page.close()
+    browser.close()
