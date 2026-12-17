@@ -47,3 +47,13 @@ test('saving while extras are selected does not advance', () => {
   const s = apply(c, initial(c), 1)
   assert.deepEqual(apply(c, s, 3), {...s, errors: 1})
 })
+
+test('a replay accepts a changed label and plausible clock for the same legal choices', () => {
+  const course = courses.cancel
+  for (const player of [0, 1]) {
+    const moves = solutions.cancel.map((choice,i) => [choice,(i+1)*(player+1)*100])
+    const run = decode('cancel', course, encode('cancel',course,player,moves))
+    assert.equal(run.player,player)
+    assert.equal(run.ms,moves.at(-1)[1])
+  }
+})
