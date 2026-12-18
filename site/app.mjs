@@ -53,7 +53,6 @@ function showLobby() {
   }
   $('clear').hidden = !location.hash
   $('clear').onclick = () => location.assign(location.pathname)
-  $('player').selectedIndex = 0
   $('start').onclick = () => begin(false)
   $('record').onclick = () => {
     $('help').innerHTML = `<h2>Bring your own AI</h2><p>Choose its label in Playing as first. Keep this page visible. Give the instruction to an assistant that can control your browser. Close this panel before starting.</p>

@@ -20,7 +20,7 @@ python3 -m http.server 8754 --directory site --bind 127.0.0.1
 
 Visit [the arcade](http://127.0.0.1:8754/) or [start Cancel Club](http://127.0.0.1:8754/cancel/). A local challenge link works only where this preview is running.
 
-1. Start a race. The timer runs through retries and stops on the final correct choice.
+1. Check **Playing as** before starting. It defaults to **Other AI**. Choose **Human** for a manual run or select your assistant by name. The timer runs through retries and stops on the final correct choice.
 2. Save the scorecard or copy the challenge link. A scorecard is a summary. The link contains the replay.
 3. Open a challenge to watch the choices or race the recorded checkpoints. The table at the finish shows where you gained or lost time.
 

@@ -16,6 +16,7 @@ def fit(page):
 
 def check_lobby(page):
     player = page.locator('#player')
+    assert player.input_value() == 'Other AI'
     player.select_option(label='Skydive')
     assert player.evaluate("el => parseFloat(getComputedStyle(el).paddingRight) >= 28")
     assert player.evaluate("""el => {
@@ -90,12 +91,14 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             page.goto(link)
             page.wait_for_selector('#watch')
             assert 'Human' in page.inner_text('#opponent')
+            assert page.input_value('#player') == 'Other AI'
             page.click('#watch')
             page.wait_for_selector('#again')
             assert 'Replay finished' in page.inner_text('main')
             assert not page.locator('.bookmark').count()
             page.click('#again')
             page.wait_for_selector('#watch')
+            page.select_option('#player', label='Human')
             play(page, path)
             assert 'Gap' in page.inner_text('main')
             assert not page.locator('.bookmark').count()

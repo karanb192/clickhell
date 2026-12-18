@@ -47,7 +47,7 @@ for (const id of ['', ...Object.keys(courses)]) {
       <div><h2 id="opponent">Solo time trial</h2><p id="context">The clock starts when you reveal the first screen.</p></div>
       <button id="start" class="primary">Start race →</button>
     </div>
-    <div class="toolbar"><label>Playing as <select id="player"><option>Human</option><option>Skydive</option><option>Claude</option><option>Other AI</option></select></label>
+    <div class="toolbar"><label>Playing as <select id="player" autocomplete="off"><option>Human</option><option>Skydive</option><option>Claude</option><option selected>Other AI</option></select></label>
       <button class="text" id="record">Run with AI</button><button class="text" id="watch" hidden>Watch replay</button>
       <button class="text" id="clear" hidden>Clear rival</button></div></article>
     <section id="history" aria-label="Local records"></section>`
