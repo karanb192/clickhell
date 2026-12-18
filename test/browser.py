@@ -16,6 +16,7 @@ def fit(page):
 
 def check_lobby(page):
     player = page.locator('#player')
+    assert player.input_value() == 'Other AI'
     player.select_option(label='Skydive')
     assert player.evaluate("el => parseFloat(getComputedStyle(el).paddingRight) >= 28")
     assert player.evaluate("""el => {
@@ -46,6 +47,28 @@ def play(page, path):
         choices.nth(index).click()
     page.wait_for_selector('#copy')
     assert '1 wrong turn ·' in page.inner_text('main')
+    fit(page)
+
+def check_records(page):
+    for label in ['Other AI', 'Human', 'Skydive', 'Claude']:
+        page.goto(base+'/cancel/')
+        assert page.input_value('#player') == 'Other AI'
+        if label != 'Other AI':
+            page.select_option('#player', label=label)
+        play(page, courses['cancel'])
+        assert label+' · 1 wrong turn' in page.inner_text('main')
+    page.goto(base+'/cancel/')
+    def entries():
+        return set(page.locator('#history .row > span').all_text_contents())
+    assert entries() == {'Human', 'Other AI', 'Skydive', 'Claude'}
+    human = page.get_by_role('button', name='Remove Human time')
+    page.once('dialog', lambda dialog: dialog.dismiss())
+    human.click()
+    assert 'Human' in entries()
+    page.once('dialog', lambda dialog: dialog.accept())
+    human.click()
+    page.reload()
+    assert entries() == {'Other AI', 'Skydive', 'Claude'}
     fit(page)
 
 with sync_playwright() as pw, TemporaryDirectory() as tmp:
@@ -90,19 +113,24 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             page.goto(link)
             page.wait_for_selector('#watch')
             assert 'Human' in page.inner_text('#opponent')
+            assert page.input_value('#player') == 'Other AI'
             page.click('#watch')
             page.wait_for_selector('#again')
             assert 'Replay finished' in page.inner_text('main')
             assert not page.locator('.bookmark').count()
             page.click('#again')
             page.wait_for_selector('#watch')
+            page.select_option('#player', label='Human')
             play(page, path)
             assert 'Gap' in page.inner_text('main')
             assert not page.locator('.bookmark').count()
             page.goto(base+'/'+slug+'/#broken')
             page.wait_for_function("document.body.innerText.includes('invalid')")
+            page.once('dialog', lambda dialog: dialog.accept())
             page.click('#forget')
             assert not page.locator('#forget').count()
+        if width in [320, 1440]:
+            check_records(page)
         assert not errors, errors
         print('pass',width,flush=True)
         page.close()

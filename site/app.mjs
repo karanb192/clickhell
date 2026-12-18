@@ -53,7 +53,6 @@ function showLobby() {
   }
   $('clear').hidden = !location.hash
   $('clear').onclick = () => location.assign(location.pathname)
-  $('player').selectedIndex = 0
   $('start').onclick = () => begin(false)
   $('record').onclick = () => {
     $('help').innerHTML = `<h2>Bring your own AI</h2><p>Choose its label in Playing as first. Keep this page visible. Give the instruction to an assistant that can control your browser. Close this panel before starting.</p>
@@ -68,15 +67,34 @@ function showLobby() {
     }
     dialog.showModal()
   }
+  showRecords()
+}
+
+function showRecords() {
   const list = records()
-  if (list.length) {
-    $('history').innerHTML = '<h2>Local leaderboard</h2><p>Best times on this browser · Self-reported</p>' +
-      list.map(r => `<div class="row"><span>${label(r)}</span><b>${time(r.ms)}</b><a class="text" href="#${r.data}">Race this run →</a></div>`).join('') +
-      '<button class="text" id="forget">Clear local times</button>'
-    $('forget').onclick = () => {
-      for (const r of list) localStorage.removeItem('clickhell/'+id+'/'+r.player)
-      $('history').replaceChildren()
+  const board = $('history')
+  if (!list.length) return board.replaceChildren()
+  board.innerHTML = '<h2>Local leaderboard</h2><p>Best times on this browser · Self-reported</p>' +
+    list.map(r => `<div class="row"><span>${label(r)}</span><b>${time(r.ms)}</b>
+      <a class="text" href="#${r.data}">Race<span> this run</span> →</a>
+      <button class="text remove" aria-label="Remove ${label(r)} time">Remove</button></div>`).join('') +
+    '<button class="text" id="forget">Clear local times</button>'
+  function remove(runs) {
+    for (const run of runs) {
+      const key = 'clickhell/'+id+'/'+run.player
+      // A second tab may have saved a faster time since this list appeared.
+      if (localStorage.getItem(key) === run.data) localStorage.removeItem(key)
     }
+    showRecords()
+  }
+  board.querySelectorAll('.remove').forEach((button, i) => {
+    const run = list[i]
+    button.onclick = () => {
+      if (confirm(`Remove ${label(run)} (${time(run.ms)}) from this browser’s ${course.name} leaderboard?`)) remove([run])
+    }
+  })
+  $('forget').onclick = () => {
+    if (confirm(`Clear all ${course.name} times on this browser?`)) remove(list)
   }
 }
 
