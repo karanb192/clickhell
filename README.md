@@ -30,7 +30,7 @@ The retired Cookie Hell route points visitors to Popup Hell. Previous scores sta
 
 Select a player label before starting, then choose **Run with AI** for instructions to give a browser-capable assistant. Keep the page visible until the run ends. Your assistant uses your own account. The arcade makes no inference requests and includes no prerecorded model scores.
 
-Every finish is self-reported. The local leaderboard stores the fastest completed run per course and player label in this browser. Clear local times on the game page to remove those records.
+Every finish is self-reported. The local leaderboard stores the fastest completed run per course and player label in this browser. Use **Remove** beside a mislabeled time to delete just that entry. **Clear local times** removes all scores for that game in this browser. Neither action changes previously shared replay links.
 
 A challenge URL contains the course, rule version, player category, actions and elapsed milliseconds after the hash. Playback checks that the moves finish the course in order. Users can edit timestamps, automate clicks or inspect game code. A valid replay alone cannot prove speed, identity or supervision. Retain uncut footage separately for any public comparison.
 

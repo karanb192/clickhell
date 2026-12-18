@@ -59,7 +59,13 @@ button.primary,.action.primary{background:var(--lemon);color:var(--solid);box-sh
 #history{margin-top:32px}
 #history p{margin-top:6px}
 #history .row{padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:15px;gap:12px}
-#history span:first-child{flex:1}
+#history .row>span{flex:1;white-space:nowrap}
+#history .remove{color:var(--dim)}
+@media(max-width:440px){
+  #history .row{gap:8px;font-size:14px}
+  #history .row a span{display:none}
+  #history .row .text{font-size:14px}
+}
 dialog{width:min(490px,92vw);padding:28px;overflow:auto;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:#111328aa}
 dialog form{text-align:right}
